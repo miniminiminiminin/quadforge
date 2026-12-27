@@ -1,0 +1,139 @@
+{
+ "conventions": {
+  "encoder": {
+   "buckets": 32,
+   "eps": 1e-06,
+   "ffn": "gated_gelu_tanh",
+   "ffn_hidden": 2048,
+   "head_dim": 64,
+   "heads": 12,
+   "hidden": 768,
+   "layers": 12,
+   "max_distance": 128,
+   "max_tokens": 512,
+   "position": "bidirectional_relative_bucket",
+   "vocab": 32128
+  },
+  "pipeline": {
+   "stages": [
+    "text"
+   ]
+  },
+  "precision": {
+   "accumulate": "fp32",
+   "compute": "f32",
+   "round_points": [
+    "linear.out",
+    "rms.out",
+    "ffn.product"
+   ]
+  },
+  "tokenizer": {
+   "eos_id": 1,
+   "type": "unigram"
+  }
+ },
+ "model": "flan_t5_base",
+ "weights": {
+  "ignore": [
+   {
+    "glob": "decoder.*",
+    "reason": "Encoder-only conditioning; decoder is unused."
+   },
+   {
+    "glob": "lm_head.weight",
+    "reason": "Encoder-only conditioning; token readout is unused."
+   }
+  ],
+  "map": [
+   {
+    "canonical": "text.embed.w",
+    "from": [
+     "shared.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.relative_bias.w",
+    "from": [
+     "encoder.block.0.layer.0.SelfAttention.relative_attention_bias.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.final_norm.g",
+    "from": [
+     "encoder.final_layer_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.attn.q.w",
+    "from": [
+     "encoder.block.{i}.layer.0.SelfAttention.q.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.attn.k.w",
+    "from": [
+     "encoder.block.{i}.layer.0.SelfAttention.k.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.attn.v.w",
+    "from": [
+     "encoder.block.{i}.layer.0.SelfAttention.v.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.attn.o.w",
+    "from": [
+     "encoder.block.{i}.layer.0.SelfAttention.o.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.norm1.g",
+    "from": [
+     "encoder.block.{i}.layer.0.layer_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.norm2.g",
+    "from": [
+     "encoder.block.{i}.layer.1.layer_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.ffn.gate.w",
+    "from": [
+     "encoder.block.{i}.layer.1.DenseReluDense.wi_0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.ffn.up.w",
+    "from": [
+     "encoder.block.{i}.layer.1.DenseReluDense.wi_1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "text.layer.{i}.ffn.down.w",
+    "from": [
+     "encoder.block.{i}.layer.1.DenseReluDense.wo.weight"
+    ],
+    "transform": "none"
+   }
+  ],
+  "source": {
+   "format": "safetensors",
+   "strip_prefix": ""
+  }
+ }
+}

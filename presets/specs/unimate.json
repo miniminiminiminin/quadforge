@@ -1,0 +1,889 @@
+{
+ "conventions": {
+  "attention": {
+   "f32_kernel": "short_f16"
+  },
+  "dit": {
+   "attention": "factored_spatial_temporal",
+   "conditioning": "adaln",
+   "eps": 1e-06,
+   "features": 12,
+   "ffn_hidden": 1365,
+   "frames": 60,
+   "frequencies": 8,
+   "graph_bins": 6,
+   "graph_hidden": 128,
+   "heads": 8,
+   "hidden": 512,
+   "joints": 71,
+   "layers": 10,
+   "max_depth": 20,
+   "pool_heads": 4,
+   "queries": 4,
+   "spectral": "signnet",
+   "spectral_hidden": 64,
+   "temporal_theta": 200.0,
+   "text_hidden": 768,
+   "time_hidden": 256,
+   "time_period": 10000.0,
+   "velocity_execution": "cuda_graph"
+  },
+  "pipeline": {
+   "negative_control_required": true,
+   "stage_cfg_parameter": "cfg",
+   "stage_default": "sample",
+   "stage_outputs": [
+    "unimate.sample",
+    "unimate.motion",
+    "unimate.positions",
+    "unimate.rotations"
+   ],
+   "stage_prompt_parameter": "prompt",
+   "stages": [
+    "condition",
+    "denoise",
+    "sample"
+   ]
+  },
+  "precision": {
+   "accumulate": "fp32",
+   "compute": "f32",
+   "linear_backend": "cublas_f16",
+   "round_points": [
+    "linear.operands_f16",
+    "attention.operands_f16",
+    "attention.exp_p_f16",
+    "linear.out",
+    "rms.out",
+    "rope.products",
+    "residual.product"
+   ]
+  },
+  "prepost": {
+   "ground_height": true,
+   "normalization_epsilon": 0.0,
+   "representation": "unimate_12"
+  },
+  "sampler": {
+   "atol": 1e-06,
+   "cfg": 3.0,
+   "constraint_method": "euler",
+   "constraint_steps": 50,
+   "method": "dopri5",
+   "rtol": 0.001,
+   "time_end": 1.0,
+   "time_start": 0.0
+  },
+  "shape": {
+   "symbols": {}
+  }
+ },
+ "model": "unimate",
+ "weights": {
+  "ignore": [],
+  "map": [
+   {
+    "canonical": "motion.caption.w",
+    "from": [
+     "cond_embedder.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.caption.b",
+    "from": [
+     "cond_embedder.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.names.w",
+    "from": [
+     "joint_name_embedder.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.names.b",
+    "from": [
+     "joint_name_embedder.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.depth.w",
+    "from": [
+     "depth_embedding.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.time.fc1.w",
+    "from": [
+     "time_embedder.mlp.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.time.fc1.b",
+    "from": [
+     "time_embedder.mlp.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.time.fc2.w",
+    "from": [
+     "time_embedder.mlp.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.time.fc2.b",
+    "from": [
+     "time_embedder.mlp.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_pose.fc1.w",
+    "from": [
+     "input_layer.root_tpos_embedder.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_pose.fc1.b",
+    "from": [
+     "input_layer.root_tpos_embedder.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_pose.fc2.w",
+    "from": [
+     "input_layer.root_tpos_embedder.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_pose.fc2.b",
+    "from": [
+     "input_layer.root_tpos_embedder.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_pose.fc1.w",
+    "from": [
+     "input_layer.joint_tpos_embedder.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_pose.fc1.b",
+    "from": [
+     "input_layer.joint_tpos_embedder.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_pose.fc2.w",
+    "from": [
+     "input_layer.joint_tpos_embedder.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_pose.fc2.b",
+    "from": [
+     "input_layer.joint_tpos_embedder.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.parent_pose.fc1.w",
+    "from": [
+     "input_layer.parent_tpos_embedder.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.parent_pose.fc1.b",
+    "from": [
+     "input_layer.parent_tpos_embedder.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.parent_pose.fc2.w",
+    "from": [
+     "input_layer.parent_tpos_embedder.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.parent_pose.fc2.b",
+    "from": [
+     "input_layer.parent_tpos_embedder.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.pose_fuse.fc1.w",
+    "from": [
+     "input_layer.tpos_fuse.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.pose_fuse.fc1.b",
+    "from": [
+     "input_layer.tpos_fuse.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.pose_fuse.fc2.w",
+    "from": [
+     "input_layer.tpos_fuse.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.pose_fuse.fc2.b",
+    "from": [
+     "input_layer.tpos_fuse.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_x.fc1.w",
+    "from": [
+     "input_layer.root_x_embedder.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_x.fc1.b",
+    "from": [
+     "input_layer.root_x_embedder.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_x.fc2.w",
+    "from": [
+     "input_layer.root_x_embedder.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.root_x.fc2.b",
+    "from": [
+     "input_layer.root_x_embedder.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_x.fc1.w",
+    "from": [
+     "input_layer.joint_x_embedder.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_x.fc1.b",
+    "from": [
+     "input_layer.joint_x_embedder.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_x.fc2.w",
+    "from": [
+     "input_layer.joint_x_embedder.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.input.joint_x.fc2.b",
+    "from": [
+     "input_layer.joint_x_embedder.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.phi.fc1.w",
+    "from": [
+     "rope_j.spectral_encoder.phi.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.phi.fc1.b",
+    "from": [
+     "rope_j.spectral_encoder.phi.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.phi.fc2.w",
+    "from": [
+     "rope_j.spectral_encoder.phi.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.phi.fc2.b",
+    "from": [
+     "rope_j.spectral_encoder.phi.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.rho.fc1.w",
+    "from": [
+     "rope_j.spectral_encoder.rho.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.rho.fc1.b",
+    "from": [
+     "rope_j.spectral_encoder.rho.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.rho.fc2.w",
+    "from": [
+     "rope_j.spectral_encoder.rho.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.spectral.rho.fc2.b",
+    "from": [
+     "rope_j.spectral_encoder.rho.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.attn.q.w",
+    "from": [
+     "tpos_pool.pool.cross_attn.in_proj_weight"
+    ],
+    "transform": "slice_rows:0:512"
+   },
+   {
+    "canonical": "motion.pool.attn.q.b",
+    "from": [
+     "tpos_pool.pool.cross_attn.in_proj_bias"
+    ],
+    "transform": "slice_rows:0:512"
+   },
+   {
+    "canonical": "motion.pool.attn.k.w",
+    "from": [
+     "tpos_pool.pool.cross_attn.in_proj_weight"
+    ],
+    "transform": "slice_rows:512:512"
+   },
+   {
+    "canonical": "motion.pool.attn.k.b",
+    "from": [
+     "tpos_pool.pool.cross_attn.in_proj_bias"
+    ],
+    "transform": "slice_rows:512:512"
+   },
+   {
+    "canonical": "motion.pool.attn.v.w",
+    "from": [
+     "tpos_pool.pool.cross_attn.in_proj_weight"
+    ],
+    "transform": "slice_rows:1024:512"
+   },
+   {
+    "canonical": "motion.pool.attn.v.b",
+    "from": [
+     "tpos_pool.pool.cross_attn.in_proj_bias"
+    ],
+    "transform": "slice_rows:1024:512"
+   },
+   {
+    "canonical": "motion.pool.attn.o.w",
+    "from": [
+     "tpos_pool.pool.cross_attn.out_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.attn.o.b",
+    "from": [
+     "tpos_pool.pool.cross_attn.out_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.queries",
+    "from": [
+     "tpos_pool.pool.queries"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.norm_q.g",
+    "from": [
+     "tpos_pool.pool.norm_q.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.norm_kv.g",
+    "from": [
+     "tpos_pool.pool.norm_kv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.norm_ff.g",
+    "from": [
+     "tpos_pool.pool.norm_ff.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.norm_out.g",
+    "from": [
+     "tpos_pool.pool.norm_out.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.out.w",
+    "from": [
+     "tpos_pool.pool.out_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.out.b",
+    "from": [
+     "tpos_pool.pool.out_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.ffn.fc1.w",
+    "from": [
+     "tpos_pool.pool.ffn.w12.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.ffn.fc1.b",
+    "from": [
+     "tpos_pool.pool.ffn.w12.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.ffn.fc2.w",
+    "from": [
+     "tpos_pool.pool.ffn.w3.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.pool.ffn.fc2.b",
+    "from": [
+     "tpos_pool.pool.ffn.w3.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.mod.w",
+    "from": [
+     "transformer_blocks.{i}.adaLN_modulation.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.mod.b",
+    "from": [
+     "transformer_blocks.{i}.adaLN_modulation.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.norm_s.g",
+    "from": [
+     "transformer_blocks.{i}.norm_s.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.norm_t.g",
+    "from": [
+     "transformer_blocks.{i}.norm_t.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.norm_m.g",
+    "from": [
+     "transformer_blocks.{i}.norm_mlp.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.spatial.qkv.w",
+    "from": [
+     "transformer_blocks.{i}.s_attn.qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.spatial.qkv.b",
+    "from": [
+     "transformer_blocks.{i}.s_attn.qkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.spatial.o.w",
+    "from": [
+     "transformer_blocks.{i}.s_attn.proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.spatial.o.b",
+    "from": [
+     "transformer_blocks.{i}.s_attn.proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.spatial.q_norm.g",
+    "from": [
+     "transformer_blocks.{i}.s_attn.q_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.spatial.k_norm.g",
+    "from": [
+     "transformer_blocks.{i}.s_attn.k_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.temporal.qkv.w",
+    "from": [
+     "transformer_blocks.{i}.t_attn.qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.temporal.qkv.b",
+    "from": [
+     "transformer_blocks.{i}.t_attn.qkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.temporal.o.w",
+    "from": [
+     "transformer_blocks.{i}.t_attn.proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.temporal.o.b",
+    "from": [
+     "transformer_blocks.{i}.t_attn.proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.temporal.q_norm.g",
+    "from": [
+     "transformer_blocks.{i}.t_attn.q_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.temporal.k_norm.g",
+    "from": [
+     "transformer_blocks.{i}.t_attn.k_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.ffn.fc1.w",
+    "from": [
+     "transformer_blocks.{i}.mlp.w12.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.ffn.fc1.b",
+    "from": [
+     "transformer_blocks.{i}.mlp.w12.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.ffn.fc2.w",
+    "from": [
+     "transformer_blocks.{i}.mlp.w3.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.ffn.fc2.b",
+    "from": [
+     "transformer_blocks.{i}.mlp.w3.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.distance.table",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_dist_embedding.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.distance.proj.w",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_dist_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.distance.proj.b",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_dist_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.distance.g",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_dist_scale"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.relation.table",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_rel_embedding.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.relation.proj.w",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_rel_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.relation.proj.b",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_rel_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.layer.{i}.relation.g",
+    "from": [
+     "transformer_blocks.{i}.s_attn.graph_rel_scale"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.mod.w",
+    "from": [
+     "final_layer.adaLN_modulation.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.mod.b",
+    "from": [
+     "final_layer.adaLN_modulation.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.norm.g",
+    "from": [
+     "final_layer.norm_final.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.norm_q.g",
+    "from": [
+     "final_layer.root_cross_norm_q.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.norm_kv.g",
+    "from": [
+     "final_layer.root_cross_norm_kv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.attn.q.w",
+    "from": [
+     "final_layer.root_cross_attn.in_proj_weight"
+    ],
+    "transform": "slice_rows:0:512"
+   },
+   {
+    "canonical": "motion.final.attn.q.b",
+    "from": [
+     "final_layer.root_cross_attn.in_proj_bias"
+    ],
+    "transform": "slice_rows:0:512"
+   },
+   {
+    "canonical": "motion.final.attn.k.w",
+    "from": [
+     "final_layer.root_cross_attn.in_proj_weight"
+    ],
+    "transform": "slice_rows:512:512"
+   },
+   {
+    "canonical": "motion.final.attn.k.b",
+    "from": [
+     "final_layer.root_cross_attn.in_proj_bias"
+    ],
+    "transform": "slice_rows:512:512"
+   },
+   {
+    "canonical": "motion.final.attn.v.w",
+    "from": [
+     "final_layer.root_cross_attn.in_proj_weight"
+    ],
+    "transform": "slice_rows:1024:512"
+   },
+   {
+    "canonical": "motion.final.attn.v.b",
+    "from": [
+     "final_layer.root_cross_attn.in_proj_bias"
+    ],
+    "transform": "slice_rows:1024:512"
+   },
+   {
+    "canonical": "motion.final.attn.o.w",
+    "from": [
+     "final_layer.root_cross_attn.out_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.attn.o.b",
+    "from": [
+     "final_layer.root_cross_attn.out_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.root.fc1.w",
+    "from": [
+     "final_layer.root_out.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.root.fc1.b",
+    "from": [
+     "final_layer.root_out.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.root.fc2.w",
+    "from": [
+     "final_layer.root_out.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.root.fc2.b",
+    "from": [
+     "final_layer.root_out.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.joint.fc1.w",
+    "from": [
+     "final_layer.joint_out.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.joint.fc1.b",
+    "from": [
+     "final_layer.joint_out.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.joint.fc2.w",
+    "from": [
+     "final_layer.joint_out.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "motion.final.joint.fc2.b",
+    "from": [
+     "final_layer.joint_out.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "stats.mean_root",
+    "from": [
+     "stats.mean_root"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "stats.std_root",
+    "from": [
+     "stats.std_root"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "stats.mean_local",
+    "from": [
+     "stats.mean_local"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "stats.std_local",
+    "from": [
+     "stats.std_local"
+    ],
+    "transform": "none"
+   }
+  ],
+  "source": {
+   "format": "safetensors",
+   "strip_prefix": ""
+  }
+ }
+}

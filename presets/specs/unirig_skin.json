@@ -1,0 +1,1623 @@
+{
+ "conventions": {
+  "decoder": {
+   "block": "post_norm",
+   "bone_embed_width": 1024,
+   "bone_frequencies": 6,
+   "bone_include_pi": true,
+   "bone_layers": 8,
+   "feature_width": 768,
+   "heads": 16,
+   "mesh_layers": 16,
+   "norm_eps": 1e-05,
+   "predict_layers": 4,
+   "predict_width": 512,
+   "qkv_layout": "contiguous",
+   "vertex_chunk": 512
+  },
+  "encoder": {
+   "frequencies": 8,
+   "heads": 8,
+   "hidden": 512,
+   "include_input": true,
+   "include_pi": false,
+   "layers": 16,
+   "norm_eps": 1e-05,
+   "qkv_layout": "head_interleaved"
+  },
+  "precision": {
+   "accumulate": "fp32",
+   "compute": "f32",
+   "round_points": [
+    "serialized_attention.qkv:f16",
+    "serialized_attention.output:f16"
+   ]
+  },
+  "prepost": {
+   "nearest_samples": 7,
+   "normalize_into": [
+    -1.0,
+    1.0
+   ],
+   "reskin_alpha": 2.0,
+   "reskin_iterations": 1,
+   "reskin_threshold": 0.03,
+   "sample_count": 32768,
+   "vertex_samples": 8192,
+   "voxel_alpha": 0.5,
+   "voxel_grid": 196,
+   "voxel_grid_query": 7,
+   "voxel_grid_weight": 3.0,
+   "voxel_link_distance": 1e-05,
+   "voxel_mask_power": 3.0,
+   "voxel_vertex_query": 1
+  },
+  "shape": {
+   "symbols": {
+    "J": 1,
+    "N": 1,
+    "Q": 1
+   }
+  },
+  "vision": {
+   "block_norm_eps": 1e-05,
+   "channels": [
+    32,
+    64,
+    128,
+    256,
+    384
+   ],
+   "constructor_cpu_u32_draws": 417793841,
+   "cpe_kernel": 3,
+   "depths": [
+    3,
+    3,
+    3,
+    6,
+    16
+   ],
+   "duplicate_lookup": "original_cpu_first",
+   "grid_size": 0.005,
+   "heads": [
+    2,
+    4,
+    8,
+    16,
+    24
+   ],
+   "in_channels": 9,
+   "orders": [
+    "z",
+    "z-trans",
+    "hilbert",
+    "hilbert-trans"
+   ],
+   "patch_size": 1024,
+   "qk_norm": "layer_without_affine",
+   "shuffle_orders": true,
+   "stem_kernel": 5,
+   "stem_norm_eps": 0.001
+  }
+ },
+ "model": "unirig_skin",
+ "weights": {
+  "ignore": [
+   {
+    "glob": "model.mesh_encoder.embedding.stem.norm.num_batches_tracked",
+    "reason": "Training batch counter is not used by released evaluation BatchNorm"
+   }
+  ],
+  "map": [
+   {
+    "canonical": "global.input.w",
+    "from": [
+     "model.global_encoder.encoder.input_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.input.b",
+    "from": [
+     "model.global_encoder.encoder.input_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.final_norm.g",
+    "from": [
+     "model.global_encoder.encoder.ln_post.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.final_norm.b",
+    "from": [
+     "model.global_encoder.encoder.ln_post.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.attn.q.w",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.attn.c_q.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.attn.k.w",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.attn.c_kv.weight"
+    ],
+    "transform": "slice_rows:0:512"
+   },
+   {
+    "canonical": "global.cross.attn.v.w",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.attn.c_kv.weight"
+    ],
+    "transform": "slice_rows:512:512"
+   },
+   {
+    "canonical": "global.cross.attn.o.w",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.attn.c_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.attn.o.b",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.attn.c_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.norm1.g",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.ln_1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.norm1.b",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.ln_1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.context_norm.g",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.ln_2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.context_norm.b",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.ln_2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.norm2.g",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.ln_3.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.norm2.b",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.ln_3.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.ffn.fc1.w",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.mlp.c_fc.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.ffn.fc1.b",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.mlp.c_fc.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.ffn.fc2.w",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.mlp.c_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.cross.ffn.fc2.b",
+    "from": [
+     "model.global_encoder.encoder.cross_attn.mlp.c_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.attn.qkv.w",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.attn.c_qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.attn.o.w",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.attn.c_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.attn.o.b",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.attn.c_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.norm1.g",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.ln_1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.norm1.b",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.ln_1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.norm2.g",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.ln_2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.norm2.b",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.ln_2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.mlp.c_fc.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.mlp.c_fc.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.mlp.c_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.global_encoder.encoder.self_attn.resblocks.{i}.mlp.c_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.output.linear.w",
+    "from": [
+     "model.out_proj.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.output.linear.b",
+    "from": [
+     "model.out_proj.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.output.norm.g",
+    "from": [
+     "model.out_proj.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "global.output.norm.b",
+    "from": [
+     "model.out_proj.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.output.linear.w",
+    "from": [
+     "model.feat_map.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.output.linear.b",
+    "from": [
+     "model.feat_map.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.output.norm.g",
+    "from": [
+     "model.feat_map.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.output.norm.b",
+    "from": [
+     "model.feat_map.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.downscale.linear.w",
+    "from": [
+     "model.downscale.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.downscale.linear.b",
+    "from": [
+     "model.downscale.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.downscale.norm.g",
+    "from": [
+     "model.downscale.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.downscale.norm.b",
+    "from": [
+     "model.downscale.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.0.linear.w",
+    "from": [
+     "model.bone_encoder.bone_encoder.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.0.linear.b",
+    "from": [
+     "model.bone_encoder.bone_encoder.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.0.norm.g",
+    "from": [
+     "model.bone_encoder.bone_encoder.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.0.norm.b",
+    "from": [
+     "model.bone_encoder.bone_encoder.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.1.linear.w",
+    "from": [
+     "model.bone_encoder.bone_encoder.4.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.1.linear.b",
+    "from": [
+     "model.bone_encoder.bone_encoder.4.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.1.norm.g",
+    "from": [
+     "model.bone_encoder.bone_encoder.5.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.1.norm.b",
+    "from": [
+     "model.bone_encoder.bone_encoder.5.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.2.linear.w",
+    "from": [
+     "model.bone_encoder.bone_encoder.7.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.2.linear.b",
+    "from": [
+     "model.bone_encoder.bone_encoder.7.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.2.norm.g",
+    "from": [
+     "model.bone_encoder.bone_encoder.8.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.embed.2.norm.b",
+    "from": [
+     "model.bone_encoder.bone_encoder.8.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.attn.q.w",
+    "from": [
+     "model.bone_encoder.attn.{i}.attention.Wq.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.attn.q.b",
+    "from": [
+     "model.bone_encoder.attn.{i}.attention.Wq.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.attn.kv.w",
+    "from": [
+     "model.bone_encoder.attn.{i}.attention.Wkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.attn.kv.b",
+    "from": [
+     "model.bone_encoder.attn.{i}.attention.Wkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.attn.o.w",
+    "from": [
+     "model.bone_encoder.attn.{i}.attention.out_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.attn.o.b",
+    "from": [
+     "model.bone_encoder.attn.{i}.attention.out_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.bone_encoder.attn.{i}.ffn.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.bone_encoder.attn.{i}.ffn.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.bone_encoder.attn.{i}.ffn.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.bone_encoder.attn.{i}.ffn.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.norm1.g",
+    "from": [
+     "model.bone_encoder.attn.{i}.norm1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.norm1.b",
+    "from": [
+     "model.bone_encoder.attn.{i}.norm1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.norm2.g",
+    "from": [
+     "model.bone_encoder.attn.{i}.norm2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "bone.layer.{i}.norm2.b",
+    "from": [
+     "model.bone_encoder.attn.{i}.norm2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.attn.q.w",
+    "from": [
+     "model.mesh_bone_attn.{i}.attention.Wq.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.attn.q.b",
+    "from": [
+     "model.mesh_bone_attn.{i}.attention.Wq.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.attn.kv.w",
+    "from": [
+     "model.mesh_bone_attn.{i}.attention.Wkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.attn.kv.b",
+    "from": [
+     "model.mesh_bone_attn.{i}.attention.Wkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.attn.o.w",
+    "from": [
+     "model.mesh_bone_attn.{i}.attention.out_proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.attn.o.b",
+    "from": [
+     "model.mesh_bone_attn.{i}.attention.out_proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.mesh_bone_attn.{i}.ffn.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.mesh_bone_attn.{i}.ffn.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.mesh_bone_attn.{i}.ffn.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.mesh_bone_attn.{i}.ffn.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.norm1.g",
+    "from": [
+     "model.mesh_bone_attn.{i}.norm1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.norm1.b",
+    "from": [
+     "model.mesh_bone_attn.{i}.norm1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.norm2.g",
+    "from": [
+     "model.mesh_bone_attn.{i}.norm2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "mesh.layer.{i}.norm2.b",
+    "from": [
+     "model.mesh_bone_attn.{i}.norm2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.query.w",
+    "from": [
+     "model.qmesh.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.query.b",
+    "from": [
+     "model.qmesh.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.key.w",
+    "from": [
+     "model.kmesh.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.key.b",
+    "from": [
+     "model.kmesh.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.voxel.w",
+    "from": [
+     "model.voxel_skin_embed.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.voxel.b",
+    "from": [
+     "model.voxel_skin_embed.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.voxel_norm.g",
+    "from": [
+     "model.voxel_skin_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.voxel_norm.b",
+    "from": [
+     "model.voxel_skin_norm.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.attention_norm.g",
+    "from": [
+     "model.attn_skin_norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.attention_norm.b",
+    "from": [
+     "model.attn_skin_norm.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.0.linear.w",
+    "from": [
+     "model.skinweight_pred.net.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.0.linear.b",
+    "from": [
+     "model.skinweight_pred.net.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.0.norm.g",
+    "from": [
+     "model.skinweight_pred.net.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.0.norm.b",
+    "from": [
+     "model.skinweight_pred.net.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.1.linear.w",
+    "from": [
+     "model.skinweight_pred.net.3.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.1.linear.b",
+    "from": [
+     "model.skinweight_pred.net.3.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.1.norm.g",
+    "from": [
+     "model.skinweight_pred.net.4.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.1.norm.b",
+    "from": [
+     "model.skinweight_pred.net.4.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.2.linear.w",
+    "from": [
+     "model.skinweight_pred.net.6.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.2.linear.b",
+    "from": [
+     "model.skinweight_pred.net.6.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.2.norm.g",
+    "from": [
+     "model.skinweight_pred.net.7.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.2.norm.b",
+    "from": [
+     "model.skinweight_pred.net.7.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.3.linear.w",
+    "from": [
+     "model.skinweight_pred.net.9.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.3.linear.b",
+    "from": [
+     "model.skinweight_pred.net.9.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.3.norm.g",
+    "from": [
+     "model.skinweight_pred.net.10.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.predict.3.norm.b",
+    "from": [
+     "model.skinweight_pred.net.10.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.readout.w",
+    "from": [
+     "model.skinweight_pred.net.12.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "head.readout.b",
+    "from": [
+     "model.skinweight_pred.net.12.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stem.residual.w",
+    "from": [
+     "model.mesh_encoder.embedding.res_linear.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stem.residual.b",
+    "from": [
+     "model.mesh_encoder.embedding.res_linear.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stem.conv.w",
+    "from": [
+     "model.mesh_encoder.embedding.stem.conv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stem.norm.g",
+    "from": [
+     "model.mesh_encoder.embedding.stem.norm.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stem.norm.b",
+    "from": [
+     "model.mesh_encoder.embedding.stem.norm.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stem.norm.running_mean",
+    "from": [
+     "model.mesh_encoder.embedding.stem.norm.running_mean"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stem.norm.running_var",
+    "from": [
+     "model.mesh_encoder.embedding.stem.norm.running_var"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.cpe.conv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.cpe.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.cpe.conv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.cpe.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.cpe.linear.w",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.cpe.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.cpe.linear.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.cpe.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.attn.qkv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.attn.qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.attn.qkv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.attn.qkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.attn.o.w",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.attn.proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.attn.o.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.attn.proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.mlp.0.fc1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.mlp.0.fc1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.mlp.0.fc2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.mlp.0.fc2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.cpe.norm.g",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.cpe.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.cpe.norm.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.cpe.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.norm1.g",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.norm1.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.norm1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.norm1.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.norm2.g",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.norm2.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.0.layer.{i}.norm2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc0.block{i}.norm2.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.project.w",
+    "from": [
+     "model.mesh_encoder.enc.enc1.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.project.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.cpe.conv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.cpe.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.cpe.conv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.cpe.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.cpe.linear.w",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.cpe.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.cpe.linear.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.cpe.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.attn.qkv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.attn.qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.attn.qkv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.attn.qkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.attn.o.w",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.attn.proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.attn.o.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.attn.proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.mlp.0.fc1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.mlp.0.fc1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.mlp.0.fc2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.mlp.0.fc2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.cpe.norm.g",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.cpe.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.cpe.norm.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.cpe.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.norm1.g",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.norm1.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.norm1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.norm1.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.norm2.g",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.norm2.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.1.layer.{i}.norm2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc1.block{i}.norm2.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.project.w",
+    "from": [
+     "model.mesh_encoder.enc.enc2.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.project.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.cpe.conv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.cpe.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.cpe.conv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.cpe.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.cpe.linear.w",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.cpe.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.cpe.linear.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.cpe.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.attn.qkv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.attn.qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.attn.qkv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.attn.qkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.attn.o.w",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.attn.proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.attn.o.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.attn.proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.mlp.0.fc1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.mlp.0.fc1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.mlp.0.fc2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.mlp.0.fc2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.cpe.norm.g",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.cpe.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.cpe.norm.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.cpe.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.norm1.g",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.norm1.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.norm1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.norm1.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.norm2.g",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.norm2.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.2.layer.{i}.norm2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc2.block{i}.norm2.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.project.w",
+    "from": [
+     "model.mesh_encoder.enc.enc3.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.project.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.cpe.conv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.cpe.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.cpe.conv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.cpe.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.cpe.linear.w",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.cpe.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.cpe.linear.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.cpe.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.attn.qkv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.attn.qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.attn.qkv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.attn.qkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.attn.o.w",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.attn.proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.attn.o.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.attn.proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.mlp.0.fc1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.mlp.0.fc1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.mlp.0.fc2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.mlp.0.fc2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.cpe.norm.g",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.cpe.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.cpe.norm.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.cpe.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.norm1.g",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.norm1.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.norm1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.norm1.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.norm2.g",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.norm2.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.3.layer.{i}.norm2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc3.block{i}.norm2.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.project.w",
+    "from": [
+     "model.mesh_encoder.enc.enc4.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.project.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.cpe.conv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.cpe.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.cpe.conv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.cpe.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.cpe.linear.w",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.cpe.1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.cpe.linear.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.cpe.1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.attn.qkv.w",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.attn.qkv.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.attn.qkv.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.attn.qkv.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.attn.o.w",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.attn.proj.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.attn.o.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.attn.proj.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.ffn.fc1.w",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.mlp.0.fc1.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.ffn.fc1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.mlp.0.fc1.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.ffn.fc2.w",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.mlp.0.fc2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.ffn.fc2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.mlp.0.fc2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.cpe.norm.g",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.cpe.2.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.cpe.norm.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.cpe.2.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.norm1.g",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.norm1.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.norm1.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.norm1.0.bias"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.norm2.g",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.norm2.0.weight"
+    ],
+    "transform": "none"
+   },
+   {
+    "canonical": "local.stage.4.layer.{i}.norm2.b",
+    "from": [
+     "model.mesh_encoder.enc.enc4.block{i}.norm2.0.bias"
+    ],
+    "transform": "none"
+   }
+  ],
+  "source": {
+   "format": "safetensors",
+   "strip_prefix": ""
+  }
+ }
+}

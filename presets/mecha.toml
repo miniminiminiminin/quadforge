@@ -1,0 +1,25 @@
+# Full mechanical / mecha rigs where every armored plate is strictly rigid per bone
+preset = "mecha"
+lock_detached_components = true
+weight_sharpness = 2.4
+dominant_snap_threshold = 0.55
+isolate_arms_from_torso = true
+torso_isolation_margin = 0.18
+rigid_bones = [
+  "hips",
+  "pelvis",
+  "spine",
+  "spine1",
+  "spine2",
+  "chest",
+  "upperchest",
+  "head",
+  "headtop",
+  "upperarm",
+  "forearm",
+  "hand",
+  "thigh",
+  "shin",
+  "foot",
+]
+regions = []

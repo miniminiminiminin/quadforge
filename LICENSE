@@ -1,0 +1,21 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007 (or any later version — SPDX-License-Identifier: GPL-3.0-or-later)
+
+QuadForge incorporates portions of Blender's QuadriFlow integration (GPL-2.0-or-later)
+together with the following third-party open-source components:
+
+1. Blender QuadriFlow integration (`vendor/quadriflow/quadriflow_shim.cpp` & patches):
+   Copyright (c) 2019 Blender Authors — GPL-2.0-or-later.
+2. QuadriFlow (`vendor/quadriflow/src/`):
+   Copyright (c) 2018 Jingwei Huang et al. — MIT License (see `vendor/quadriflow/LICENSE.txt`).
+3. LEMON 1.3.1 (`vendor/quadriflow/3rd/lemon-1.3.1/`):
+   Boost Software License 1.0 (see `vendor/quadriflow/3rd/lemon-1.3.1/LICENSE`).
+4. Eigen 3.4.0 (`vendor/eigen/Eigen/`):
+   Mozilla Public License 2.0 (MPL-2.0).
+5. xatlas (`vendor/xatlas/`):
+   Copyright (c) 2018-2024 Jonathan Young — MIT License (see `vendor/xatlas/LICENSE`).
+
+Because the combined binary statically links GPL-2.0-or-later code from Blender's
+QuadriFlow integration, the combined QuadForge binary and source distribution are
+licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
+Full GPL-3.0 text: https://www.gnu.org/licenses/gpl-3.0.txt

@@ -1,0 +1,10 @@
+# Organic characters (humans, animals, stylized creatures)
+# Preserves smooth skin blending across all joints with minimal weight sharpening.
+preset = "organic"
+lock_detached_components = true
+weight_sharpness = 1.0
+dominant_snap_threshold = 0.92
+isolate_arms_from_torso = false
+torso_isolation_margin = 0.0
+rigid_bones = []
+regions = []

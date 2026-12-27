@@ -1,0 +1,44 @@
+# Custom RigRules template for QuadForge (`--rig-rules custom-rig-rules.toml`)
+# All coordinates are in normalized Y-up space: X/Z centered near 0, height in [0.0, 1.0].
+
+preset = "custom"
+
+# Lock disconnected physical sub-parts (weapons, helmets, shields, antennas, backpacks)
+# 100% rigidly to their single dominant bone.
+lock_detached_components = true
+
+# Exponent applied to skin weights before renormalization (1.0 = organic, 1.35 = armored, 2.4 = mecha)
+weight_sharpness = 1.35
+
+# Dominant weight threshold above which a vertex snaps 100% rigid to its primary bone
+dominant_snap_threshold = 0.78
+
+# Prevent upper-arm/shoulder bone bleed from pulling torso/chest armor vertices
+isolate_arms_from_torso = true
+torso_isolation_margin = 0.14
+
+# Case-insensitive bone name substrings that snap rigidly when dominant
+rigid_bones = [
+  "head",
+  "helmet",
+  "chest",
+  "spine2",
+  "backpack",
+  "weapon",
+  "shield",
+]
+
+# Optional model-specific spatial rigid-lock regions (add/remove as needed)
+# [[regions]]
+# name = "backpack_and_antenna"
+# target_bone = "chest"
+# box_min = [-0.25, 0.35, -0.40]
+# box_max = [ 0.25, 1.05, -0.08]
+# strength = 1.0
+#
+# [[regions]]
+# name = "helmet_shell"
+# target_bone = "head"
+# sphere_center = [0.0, 0.76, 0.0]
+# sphere_radius = 0.22
+# strength = 1.0

@@ -1,0 +1,21 @@
+# Optional QuadForge model paths configuration (`quadforge --config quadforge-config.toml ...`)
+# You can either set `models_dir` for automatic discovery OR specify individual checkpoints below.
+# Note: Native CUDA inference (TRELLIS.2, UniRig, UniMate), QuadriFlow, and xatlas are ALL built into quadforge!
+
+# Root directory scanned recursively (up to depth 4) for .safetensors / tokenizer.json
+# models_dir = "/path/to/models"
+
+# TRELLIS.2 512 (2D Image -> 3D PBR)
+# trellis_diff = "/path/to/trellis_2_int8_convrot.safetensors"
+# trellis_dino = "/path/to/dino_v3_vit_l.safetensors"
+# trellis_svae = "/path/to/trellis_2_shape_vae_bf16.safetensors"
+# trellis_tvae = "/path/to/trellis_2_texture_vae_bf16.safetensors"
+
+# UniRig (Auto-Rigging)
+# unirig_skel = "/path/to/skeleton-articulation-xl-256-repacked.safetensors"
+# unirig_skin = "/path/to/skin-articulation-xl-repacked.safetensors"
+
+# UniMate (Text-to-Motion)
+# unimate_ckpt = "/path/to/unimate_uniml3d_f60_v3_ema.safetensors"
+# unimate_t5   = "/path/to/flan-t5-base/model.safetensors"
+# unimate_tok  = "/path/to/flan_t5_backend_tokenizer.json"

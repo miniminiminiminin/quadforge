@@ -1,0 +1,21 @@
+# Hard-surface armored characters, stylized robots, chibi mascots
+# Keeps helmets/heads and chest/backpacks rigid while letting limb joints bend smoothly.
+preset = "hard-surface"
+lock_detached_components = true
+weight_sharpness = 1.35
+dominant_snap_threshold = 0.78
+isolate_arms_from_torso = true
+torso_isolation_margin = 0.14
+rigid_bones = [
+  "head",
+  "headtop",
+  "helmet",
+  "chest",
+  "upperchest",
+  "spine2",
+  "backpack",
+  "antenna",
+  "weapon",
+  "shield",
+]
+regions = []
